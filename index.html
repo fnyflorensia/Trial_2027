@@ -4,7 +4,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b132b">
 <title>2027 Renewal — Rishu K. Pandey</title>
 
 <style>
@@ -12,18 +11,17 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: Arial, sans-serif;
 }
 
 body {
   min-height: 100vh;
-  background: radial-gradient(circle at top, #1b2845, #0b132b 60%, #060913);
+  background: radial-gradient(circle at top, #1b2845, #0b132b 65%, #060913);
   color: #f8f5ee;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 22px;
-  overflow-x: hidden;
+  padding: 20px;
 }
 
 .stars {
@@ -37,39 +35,31 @@ body {
   position: absolute;
   width: 2px;
   height: 2px;
-  background: #f3e5ab;
   border-radius: 50%;
-  animation: twinkle var(--duration) infinite ease-in-out;
+  background: #f3e5ab;
+  animation: twinkle 3s infinite alternate;
 }
 
 @keyframes twinkle {
-  0%,100% { opacity: .2; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.7); }
-}
-
-#confetti {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 50;
+  from { opacity: .2; }
+  to { opacity: 1; }
 }
 
 .container {
   width: 100%;
   max-width: 440px;
+  text-align: center;
   position: relative;
   z-index: 2;
-  text-align: center;
 }
 
 .hidden { display: none !important; }
 
 .eyebrow {
   color: #e5c687;
-  font-size: 12px;
   letter-spacing: 4px;
-  text-transform: uppercase;
-  margin-bottom: 12px;
+  font-size: 12px;
+  margin-bottom: 25px;
 }
 
 .envelope-wrapper {
@@ -77,39 +67,42 @@ body {
   flex-direction: column;
   align-items: center;
   gap: 22px;
+}
+
+.envelope-button {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  width: 290px;
+  max-width: 100%;
   cursor: pointer;
 }
 
 .envelope {
-  width: 290px;
   height: 185px;
+  width: 100%;
   position: relative;
+  border: 1px solid #e5c68799;
+  border-radius: 12px;
   background: linear-gradient(145deg,#263a66,#14203b);
-  border: 1px solid rgba(229,198,135,.65);
-  border-radius: 10px;
-  box-shadow: 0 20px 50px #0008, 0 0 30px #e5c68722;
+  box-shadow: 0 20px 50px #0008, 0 0 30px #e5c68725;
   display: flex;
-  align-items: center;
   justify-content: center;
-  transition: transform .4s;
+  align-items: center;
 }
 
-.envelope:hover {
-  transform: translateY(-5px);
-}
-
-.envelope::before {
+.envelope::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(145deg,transparent 49%,#304674 50%,transparent 51%);
-  border-radius: inherit;
+  border-radius: 12px;
+  background: linear-gradient(145deg,transparent 49%,#40547c 50%,transparent 51%);
 }
 
 .flap {
   position: absolute;
-  top: -1px;
-  left: -1px;
+  top: 0;
+  left: 0;
   width: 0;
   height: 0;
   border-left: 145px solid transparent;
@@ -120,7 +113,7 @@ body {
   z-index: 4;
 }
 
-.envelope.open .flap {
+.open .flap {
   transform: rotateX(180deg);
 }
 
@@ -129,21 +122,20 @@ body {
   height: 55px;
   border-radius: 50%;
   background: linear-gradient(135deg,#f3e5ab,#c89d54);
-  display: flex;
-  align-items: center;
-  justify-content: center;
   color: #0b132b;
-  font-size: 24px;
+  font-size: 25px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   z-index: 5;
-  box-shadow: 0 5px 18px #0006;
   transition: opacity .3s;
 }
 
-.envelope.open .seal { opacity: 0; }
+.open .seal { opacity: 0; }
 
 .envelope-label {
   font-size: 20px;
-  font-weight: 600;
+  font-weight: bold;
 }
 
 .hint {
@@ -157,24 +149,23 @@ body {
 }
 
 .card {
-  background: rgba(18,29,54,.92);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(229,198,135,.35);
+  background: #121d36ee;
+  border: 1px solid #e5c68766;
   border-radius: 20px;
   padding: 30px 23px;
   box-shadow: 0 24px 60px #0008;
-  animation: fadeUp .55s ease;
+  animation: appear .5s ease;
 }
 
-@keyframes fadeUp {
+@keyframes appear {
   from { opacity: 0; transform: translateY(20px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 .subtitle {
   color: #e5c687;
+  margin-bottom: 15px;
   font-size: 14px;
-  margin-bottom: 12px;
 }
 
 h1 {
@@ -183,135 +174,118 @@ h1 {
   margin-bottom: 24px;
 }
 
-.btn-row {
+.buttons {
   display: flex;
   gap: 12px;
 }
 
 button {
-  border: none;
+  cursor: pointer;
   border-radius: 12px;
   padding: 14px 18px;
   font-size: 15px;
-  font-weight: 650;
-  cursor: pointer;
-  transition: .2s;
+  font-weight: bold;
 }
 
-button:active { transform: scale(.96); }
-
 .yes {
+  flex: 1;
+  border: 0;
   background: linear-gradient(135deg,#f3e5ab,#c89d54);
   color: #0b132b;
-  flex: 1;
-  box-shadow: 0 8px 20px #c89d5440;
 }
 
 .no {
-  background: #ffffff12;
-  border: 1px solid #ffffff30;
-  color: white;
   flex: 1;
+  color: white;
+  background: #ffffff15;
+  border: 1px solid #ffffff55;
 }
 
 .badge {
   display: inline-block;
-  background: #e5c68720;
-  border: 1px solid #e5c68780;
-  color: #f3e5ab;
   padding: 8px 15px;
+  border: 1px solid #e5c68788;
+  color: #f3e5ab;
   border-radius: 30px;
   font-size: 12px;
   margin-bottom: 20px;
 }
 
-.note-box {
+.note {
   background: #080e1ca8;
-  border: 1px solid #e5c68735;
+  border: 1px solid #e5c68744;
   border-radius: 14px;
   padding: 17px;
   text-align: left;
-  line-height: 1.75;
   font-size: 14px;
-  color: #f1ede4;
-  margin-bottom: 24px;
+  line-height: 1.8;
+  margin-bottom: 23px;
 }
 
-.dream-section { text-align: left; }
+.dream {
+  text-align: left;
+}
 
-.dream-label {
+.dream label {
   display: block;
   color: #e5c687;
   font-size: 14px;
-  font-weight: 600;
   margin-bottom: 10px;
+  font-weight: bold;
 }
 
 textarea {
   width: 100%;
   min-height: 100px;
-  padding: 13px;
-  border-radius: 12px;
-  border: 1px solid #e5c68755;
   background: #080e1c;
+  border: 1px solid #e5c68766;
+  border-radius: 12px;
   color: white;
+  padding: 13px;
   font-size: 14px;
   resize: vertical;
-  outline: none;
   margin-bottom: 12px;
 }
 
 textarea::placeholder { color: #ffffff70; }
 
-textarea:focus {
-  border-color: #f3e5ab;
-  box-shadow: 0 0 0 3px #f3e5ab20;
-}
-
 .telegram {
   width: 100%;
-  background: linear-gradient(135deg,#2aabee,#1d8ec8);
+  background: #229ed9;
+  border: 0;
   color: white;
 }
 
-.error-text {
+.error {
   color: #fca5a5;
   font-size: 12px;
   text-align: center;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .modal {
   position: fixed;
   inset: 0;
-  z-index: 40;
-  background: #040812d9;
+  z-index: 10;
+  background: #040812df;
   display: flex;
-  align-items: center;
   justify-content: center;
+  align-items: center;
   padding: 20px;
 }
 
 .modal-card {
   width: 100%;
   max-width: 350px;
+  padding: 28px 22px;
   background: #17223b;
   border: 1px solid #f8717170;
   border-radius: 18px;
-  padding: 28px 22px;
-  text-align: center;
-  animation: shake .35s;
 }
 
-@keyframes shake {
-  25% { transform: translateX(-7px); }
-  75% { transform: translateX(7px); }
-}
-
-.error-code {
+.modal-card h2 {
   color: #f87171;
-  font-size: 38px;
-  font-weight: 800;
+  font-size: 36px;
   margin-bottom: 12px;
 }
 
@@ -320,14 +294,20 @@ textarea:focus {
   margin-bottom: 22px;
 }
 
-@media(max-width:360px) {
-  .envelope { width: 260px; }
+#confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+}
+
+@media(max-width:350px) {
+  .envelope { height: 165px; }
   .flap {
     border-left-width: 130px;
     border-right-width: 130px;
   }
   h1 { font-size: 22px; }
-  .card { padding: 25px 18px; }
 }
 </style>
 </head>
@@ -339,170 +319,154 @@ textarea:focus {
 
 <main class="container">
 
-  <!-- SCREEN 1: ENVELOPE -->
-  <section id="screen-envelope" class="envelope-wrapper">
+<section id="screen-envelope" class="envelope-wrapper">
 
-    <div class="eyebrow">New Year 2027</div>
+  <div class="eyebrow">NEW YEAR 2027</div>
 
+  <button class="envelope-button" id="open-button" aria-label="Open your envelope">
     <div class="envelope" id="envelope">
       <div class="flap"></div>
       <div class="seal">✨</div>
     </div>
+  </button>
 
-    <div class="envelope-label">For You, Rishu K. Pandey</div>
-    <div class="hint">Tap the envelope to open ♡</div>
+  <div class="envelope-label">For You, Rishu K. Pandey</div>
+  <div class="hint">Tap the envelope to open ♡</div>
 
-  </section>
+</section>
 
-  <!-- SCREEN 2: QUESTION -->
-  <section id="screen-question" class="card hidden">
+<section id="screen-question" class="card hidden">
 
-    <div class="subtitle">2026 is about to end...</div>
+  <div class="subtitle">2026 is about to end...</div>
 
-    <h1>Do you want to renew our relationship for 2027?</h1>
+  <h1>Do you want to renew our relationship for 2027?</h1>
 
-    <div class="btn-row">
-      <button class="yes" onclick="handleYes()">Yes, renew! ✨</button>
-      <button class="no" onclick="handleNo()">No</button>
+  <div class="buttons">
+    <button class="yes" id="yes-button">Yes, renew! ✨</button>
+    <button class="no" id="no-button">No</button>
+  </div>
+
+</section>
+
+<section id="screen-success" class="card hidden">
+
+  <h1>Congrats! Our relationship is auto-renewed for 2027. 🎉</h1>
+
+  <div class="badge">Active: 1 January until forever ♡</div>
+
+  <div class="note">
+    Heyy, i made itt!! Html, css.. But yeahh, just a simple one. But i will be expert like yours. Will slurp your brain everytime i have chance. Yeah, thx to gemini 🙈🤣 and especially thx to you too, you introduce me to this things.
+
+    <br><br>
+
+    In 2027, hope we still update about our live, every day. Up and down, happy and tears. Dont get bored, each otherr.
+
+    <br><br>
+
+    Whats your dream, rishu?
+  </div>
+
+  <div class="dream">
+
+    <label for="dream-input">Write your 2027 dream here:</label>
+
+    <textarea id="dream-input" placeholder="Type your dream, Rishu..."></textarea>
+
+    <div id="dream-error" class="error hidden">
+      Oops, don't leave it blank! Tell me your dream first.
     </div>
 
-  </section>
+    <button class="telegram" id="telegram-button">
+      Send to Me on Telegram ✈️
+    </button>
 
-  <!-- SCREEN 3: SUCCESS -->
-  <section id="screen-success" class="card hidden">
+  </div>
 
-    <h1>Congrats! Our relationship is auto-renewed for 2027. 🎉</h1>
-
-    <div class="badge">Active: 1 January until forever ♡</div>
-
-    <div class="note-box">
-Heyy, i made itt!! Html, css.. But yeahh, just a simple one. But i will be expert like yours. Will slurp your brain everytime i have chance. Yeah, thx to gemini 🙈🤣 and especially thx to you too, you introduce me to this things.
-
-In 2027, hope we still update about our live, every day. Up and down, happy and tears. Dont get bored, each otherr.
-
-Whats your dream, rishu?
-    </div>
-
-    <div class="dream-section">
-
-      <label class="dream-label" for="dream-input">
-        Write your 2027 dream here:
-      </label>
-
-      <textarea
-        id="dream-input"
-        placeholder="Type your dream, Rishu...">
-      </textarea>
-
-      <div id="dream-error" class="error-text hidden">
-        Oops, don't leave it blank! Tell me your dream first.
-      </div>
-
-      <button class="telegram" onclick="sendToTelegram()">
-        Send to Me on Telegram ✈️
-      </button>
-
-    </div>
-
-  </section>
+</section>
 
 </main>
 
-<!-- ERROR MODAL -->
 <div id="error-modal" class="modal hidden">
 
   <div class="modal-card">
-
-    <div class="error-code">Error 404</div>
-
-    <p>
-      You trying to not be with me anymore?
-      Nice try, please try again. 🤣
-    </p>
-
-    <button class="yes" style="width:100%" onclick="closeErrorModal()">
+    <h2>Error 404</h2>
+    <p>You trying to not be with me anymore? Nice try, please try again. 🤣</p>
+    <button class="yes" id="retry-button" style="width:100%">
       Try Again
     </button>
-
   </div>
 
 </div>
 
 <script>
 
-// CREATE STARS
-const starsContainer = document.getElementById("stars");
+// STAR BACKGROUND
+const stars = document.getElementById("stars");
 
 for (let i = 0; i < 70; i++) {
   const star = document.createElement("div");
   star.className = "star";
   star.style.left = Math.random() * 100 + "%";
   star.style.top = Math.random() * 100 + "%";
-  star.style.setProperty("--duration", (2 + Math.random() * 4) + "s");
-  star.style.animationDelay = Math.random() * 4 + "s";
-  starsContainer.appendChild(star);
+  star.style.animationDelay = Math.random() * 3 + "s";
+  stars.appendChild(star);
 }
 
-// OPEN ENVELOPE
-function openEnvelope() {
+// ENVELOPE
+document.getElementById("open-button").addEventListener("click", function() {
 
   const envelope = document.getElementById("envelope");
 
+  if (envelope.classList.contains("open")) return;
+
   envelope.classList.add("open");
 
-  setTimeout(() => {
-
+  setTimeout(function() {
     document.getElementById("screen-envelope").classList.add("hidden");
-
     document.getElementById("screen-question").classList.remove("hidden");
+  }, 750);
 
-  }, 700);
+});
 
-}
-
-// NO BUTTON
-function handleNo() {
+// NO
+document.getElementById("no-button").addEventListener("click", function() {
   document.getElementById("error-modal").classList.remove("hidden");
-}
+});
 
-function closeErrorModal() {
+document.getElementById("retry-button").addEventListener("click", function() {
   document.getElementById("error-modal").classList.add("hidden");
-}
+});
 
-// YES BUTTON
-function handleYes() {
+// YES
+document.getElementById("yes-button").addEventListener("click", function() {
 
   document.getElementById("screen-question").classList.add("hidden");
-
   document.getElementById("screen-success").classList.remove("hidden");
 
   launchConfetti();
 
-}
+});
 
-// SEND DREAM TO TELEGRAM
-function sendToTelegram() {
+// TELEGRAM
+document.getElementById("telegram-button").addEventListener("click", function() {
 
-  const input = document.getElementById("dream-input").value.trim();
-
+  const dream = document.getElementById("dream-input").value.trim();
   const error = document.getElementById("dream-error");
 
-  if (!input) {
+  if (!dream) {
     error.classList.remove("hidden");
     return;
   }
 
   error.classList.add("hidden");
 
-  const message =
-    "My 2027 dream (from your renewal card ✨):\n" + input;
+  const message = "My 2027 dream (from your renewal card ✨):\n" + dream;
 
-  const telegramUrl =
-    "https://t.me/biscuitselamat?text=" + encodeURIComponent(message);
+  const url = "https://t.me/biscuitselamat?text=" + encodeURIComponent(message);
 
-  window.open(telegramUrl, "_blank");
+  window.open(url, "_blank");
 
-}
+});
 
 // CONFETTI
 function launchConfetti() {
@@ -513,36 +477,30 @@ function launchConfetti() {
   canvas.width = window.innerWidth;
   canvas.height = window.innerHeight;
 
-  const colors = [
-    "#f3e5ab",
-    "#c89d54",
-    "#ffffff",
-    "#60a5fa",
-    "#f472b6"
-  ];
+  const colors = ["#f3e5ab","#c89d54","#ffffff","#60a5fa","#f472b6"];
 
-  const pieces = Array.from({length:120}, () => ({
-    x: Math.random() * canvas.width,
-    y: Math.random() * -canvas.height,
-    w: 6 + Math.random() * 6,
-    h: 6 + Math.random() * 6,
-    color: colors[Math.floor(Math.random() * colors.length)],
-    speedY: 2 + Math.random() * 4,
-    speedX: -2 + Math.random() * 4,
-    angle: Math.random() * Math.PI * 2,
-    spin: -0.1 + Math.random() * 0.2
-  }));
+  const pieces = Array.from({length:120}, function() {
+    return {
+      x: Math.random() * canvas.width,
+      y: Math.random() * -canvas.height,
+      w: 6 + Math.random() * 6,
+      h: 6 + Math.random() * 6,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      speed: 2 + Math.random() * 4,
+      angle: Math.random() * 6,
+      spin: -0.1 + Math.random() * 0.2
+    };
+  });
 
-  let frames = 0;
+  let frame = 0;
 
-  function update() {
+  function animate() {
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    pieces.forEach(p => {
+    pieces.forEach(function(p) {
 
-      p.y += p.speedY;
-      p.x += p.speedX;
+      p.y += p.speed;
       p.angle += p.spin;
 
       ctx.save();
@@ -554,28 +512,18 @@ function launchConfetti() {
 
     });
 
-    frames++;
+    frame++;
 
-    if (frames < 180) {
-      requestAnimationFrame(update);
+    if (frame < 180) {
+      requestAnimationFrame(animate);
     } else {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
     }
 
   }
 
-  update();
-
+  animate();
 }
-
-window.addEventListener("resize", () => {
-
-  const canvas = document.getElementById("confetti");
-
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-
-});
 
 </script>
 
